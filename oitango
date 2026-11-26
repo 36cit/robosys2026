@@ -10,10 +10,17 @@ from html.parser import HTMLParser
 class TextExtractor(HTMLParser):
     def __init__(self):
         super().__init__()
+        self.skip = 0
         self.parts = []
-
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self.skip += 1
+    def handle_endtag(self, tag):
+        if tag in ("script", "style") and self.skip:
+            self.skip -= 1
     def handle_data(self, data):
-        self.parts.append(data)
+        if not self.skip:
+            self.parts.append(data)
 
 text = sys.stdin.read().lower()
 words = re.findall(r"[^\W\d_]+", text)
