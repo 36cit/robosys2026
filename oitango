@@ -21,6 +21,15 @@ class TextExtractor(HTMLParser):
     def handle_data(self, data):
         if not self.skip:
             self.parts.append(data)
+def main():
+    p = argparse.ArgumentParser(
+        description="標準入力のHTMLから、よく使われている単語を表示する")
+    p.add_argument("-n", type=int, default=10, help="表示する件数(既定10)")
+    args = p.parse_args()
+
+    html = sys.stdin.read()
+    parser = TextExtractor()
+    parser.feed(html)
 
 text = sys.stdin.read().lower()
 words = re.findall(r"[^\W\d_]+", text)
