@@ -2,7 +2,11 @@
 # SPDX-FileCopyrightText: 2026 Naoki Kidoguchi
 # SPDX-License-Identifier: BSD-3-Clause
 
+import re
 import sys
+from collections import Counter
 
-html = sys.stdin.read()
-print(html, end="")
+text = sys.stdin.read().lower()
+words = re.findall(r"[^\W\d_]+", text)
+for word, count in Counter(words).items():
+    print(count, word)
