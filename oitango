@@ -8,5 +8,6 @@ from collections import Counter
 
 text = sys.stdin.read().lower()
 words = re.findall(r"[^\W\d_]+", text)
+ranked = sorted(Counter(words).items(), key=lambda kv: (-kv[1], kv[0]))
 for word, count in Counter(words).items():
     print(count, word)
