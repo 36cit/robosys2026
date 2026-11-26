@@ -5,6 +5,15 @@
 import re
 import sys
 from collections import Counter
+from html.parser import HTMLParser
+
+class TextExtractor(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+
+    def handle_data(self, data):
+        self.parts.append(data)
 
 text = sys.stdin.read().lower()
 words = re.findall(r"[^\W\d_]+", text)
