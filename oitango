@@ -7,6 +7,16 @@ import sys
 from collections import Counter
 from html.parser import HTMLParser
 
+STOPWORDS = {
+    "the", "and", "for", "are", "but", "not", "you", "all", "can", "has",
+    "was", "were", "with", "this", "that", "from", "have", "had", "his",
+    "her", "its", "our", "your", "they", "their", "will", "would", "there",
+    "what", "when", "which", "who", "how", "than", "then", "into", "out",
+    "about", "more", "also", "been", "being", "any", "one", "per", "via",
+    "of", "to", "in", "on", "at", "by", "or", "an", "as", "is", "it", "be",
+    "we", "if", "so", "do", "no", "up", "my", "me", "he", "she", "us",
+}
+
 class TextExtractor(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -24,6 +34,10 @@ class TextExtractor(HTMLParser):
 def main():
     p = argparse.ArgumentParser(
         description="標準入力のHTMLから、よく使われている単語を表示する")
+    p.add_argument("-n", type=int, default=10, help="表示する件数(既定10)")
+    p.add_argument("-m", type=int, default=2, help="単語の最小文字数(既定2)")
+    p.add_argument("-s", action="store_true",
+                   help="the, and などの一般的な英単語を除外する")
     p.add_argument("-n", type=int, default=10, help="表示する件数(既定10)")
     args = p.parse_args()
 
