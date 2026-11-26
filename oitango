@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Naoki Kidoguchi
+# SPDX-License-Identifier: BSD-3-Clause
+
+import sys
+
+html = sys.stdin.read()
+print(html, end="")
