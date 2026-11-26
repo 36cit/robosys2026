@@ -47,6 +47,10 @@ def main():
                    help="the, and などの一般的な英単語を除外する")
     args = p.parse_args()
 
+    if args.n < 1 or args.m < 1:
+        print("oitango: -n and -m must be 1 or more", file=sys.stderr)
+        sys.exit(1)
+
     html = sys.stdin.read()
     parser = TextExtractor()
     parser.feed(html)
